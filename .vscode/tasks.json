@@ -1,0 +1,58 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build: C++ (OpenGL)",
+			"type": "shell",
+			"command": "/usr/bin/clang++",
+			"args": [
+				// --- 1. Flags ---
+				"-std=c++17",              // Set C++ standard
+				"-fdiagnostics-color=always", // Pretty errors
+				"-Wall",                   // Turn on all warnings
+				"-g",                      // Include debug symbols
+
+				// --- 2. Source Files ---
+				// This special variable compiles the *active* .cpp file
+				"${file}",
+				// Compile the glad loader
+				"${workspaceFolder}/glad.c",
+
+				// --- 3. Include Path ---
+				// Tell clang where to find headers (glad.h, glfw3.h)
+				"-I${workspaceFolder}/dependencies/include",
+
+				// --- 4. Library Path ---
+				// Tell clang where to find .dylib files
+				"-L${workspaceFolder}/dependencies/library",
+
+				// --- 5. Link Libraries ---
+				// Link the GLFW dylib file
+				"-lglfw.3.4", // Use -l flag with library name
+				
+				// Link all necessary Apple frameworks
+				"-framework", "OpenGL",
+				"-framework", "Cocoa",
+				"-framework", "IOKit",
+				"-framework", "CoreVideo",
+				"-framework", "CoreFoundation",
+
+				// --- 6. Output File ---
+				"-o",
+				// Name the output file after the .cpp file
+				// (e.g., breshman_draw.cpp -> breshman_draw)
+				"${fileDirname}/${fileBasenameNoExtension}"
+			],
+			"options": {
+				// CRITICAL FIX: Always run from the project root
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": ["$gcc"],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"detail": "Compiler: /usr/bin/clang++"
+		}
+	]
+}
